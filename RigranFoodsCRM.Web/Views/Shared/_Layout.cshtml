@@ -9,39 +9,109 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/RigranFoodsCRM.Web.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">RigranFoodsCRM.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+<body class="bg-light">
+    <div class="d-flex min-vh-100">
+        <!-- Sidebar fija en desktop / offcanvas en móvil -->
+        <nav id="sidebarMenu" class="bg-dark text-white p-3 d-none d-md-flex flex-column" style="width: 250px; flex-shrink: 0;">
+            <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+                <span class="fs-5 fw-bold">Rigran Foods CRM</span>
+            </a>
+            <hr class="border-secondary my-2" />
+
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item mb-1">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link text-white">Dashboard</a>
+                </li>
+
+                <li class="text-uppercase text-secondary small fw-bold mt-3 mb-1 px-2">Logistics</li>
+                <li class="nav-item">
+                    <a asp-controller="Shipments" asp-action="Index" class="nav-link text-white-50">Shipments</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Ports" asp-action="Index" class="nav-link text-white-50">Ports</a>
+                </li>
+
+                <li class="text-uppercase text-secondary small fw-bold mt-3 mb-1 px-2">Commercial</li>
+                <li class="nav-item">
+                    <a asp-controller="Sales" asp-action="Index" class="nav-link text-white-50">Sales</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Customers" asp-action="Index" class="nav-link text-white-50">Customer</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="CustomerContacts" asp-action="Index" class="nav-link text-white-50">Customer Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="CustomerProductProfiles" asp-action="Index" class="nav-link text-white-50">Customer Product Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Sectors" asp-action="Index" class="nav-link text-white-50">Business Sectors</a>
+                </li>
+
+                <li class="text-uppercase text-secondary small fw-bold mt-3 mb-1 px-2">Products</li>
+                <li class="nav-item">
+                    <a asp-controller="ProductTypes" asp-action="Index" class="nav-link text-white-50">Product Type</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="ProductMasters" asp-action="Index" class="nav-link text-white-50">Product Master</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="ProductSpecifications" asp-action="Index" class="nav-link text-white-50">Product Specifications</a>
+                </li>
+            </ul>
+
+            <hr class="border-secondary my-2" />
+            <div class="small text-secondary">
+                &copy; @DateTime.Now.Year Rigran Foods
+            </div>
+        </nav>
+
+        <!-- Contenido derecho -->
+        <div class="flex-grow-1 d-flex flex-column">
+            <!-- Barra superior -->
+            <header class="navbar navbar-light bg-white border-bottom px-3 py-2">
+                <div class="d-flex align-items-center w-100 justify-content-between">
+                    <button class="btn btn-outline-secondary btn-sm d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                        Menú
+                    </button>
+                    <span class="fw-semibold text-secondary">@ViewData["Title"]</span>
+                    <span class="badge bg-secondary">v1.0 Web</span>
+                </div>
+            </header>
+
+            <!-- Menú offcanvas para pantallas chicas -->
+            <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title">Rigran Foods CRM</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item"><a asp-controller="Home" asp-action="Index" class="nav-link text-white">Dashboard</a></li>
+                        <li class="text-uppercase text-secondary small fw-bold mt-3 mb-1">Logistics</li>
+                        <li class="nav-item"><a asp-controller="Shipments" asp-action="Index" class="nav-link text-white-50">Shipments</a></li>
+                        <li class="nav-item"><a asp-controller="Ports" asp-action="Index" class="nav-link text-white-50">Ports</a></li>
+                        <li class="text-uppercase text-secondary small fw-bold mt-3 mb-1">Commercial</li>
+                        <li class="nav-item"><a asp-controller="Sales" asp-action="Index" class="nav-link text-white-50">Sales</a></li>
+                        <li class="nav-item"><a asp-controller="Customers" asp-action="Index" class="nav-link text-white-50">Customer</a></li>
+                        <li class="nav-item"><a asp-controller="CustomerContacts" asp-action="Index" class="nav-link text-white-50">Customer Contact</a></li>
+                        <li class="nav-item"><a asp-controller="CustomerProductProfiles" asp-action="Index" class="nav-link text-white-50">Customer Product Profile</a></li>
+                        <li class="nav-item"><a asp-controller="Sectors" asp-action="Index" class="nav-link text-white-50">Business Sectors</a></li>
+                        <li class="text-uppercase text-secondary small fw-bold mt-3 mb-1">Products</li>
+                        <li class="nav-item"><a asp-controller="ProductTypes" asp-action="Index" class="nav-link text-white-50">Product Type</a></li>
+                        <li class="nav-item"><a asp-controller="ProductMasters" asp-action="Index" class="nav-link text-white-50">Product Master</a></li>
+                        <li class="nav-item"><a asp-controller="ProductSpecifications" asp-action="Index" class="nav-link text-white-50">Product Specifications</a></li>
                     </ul>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+            <!-- Área dinámica de cada vista -->
+            <main role="main" class="p-4 flex-grow-1">
+                @RenderBody()
+            </main>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - RigranFoodsCRM.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
