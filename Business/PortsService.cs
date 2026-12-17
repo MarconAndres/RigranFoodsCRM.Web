@@ -34,7 +34,7 @@ namespace Business
                 throw new Exception("Error: Port Name can not possess more than 50 characters.");
             }
 
-            if (port.IdCountry.HasValue && port.IdCountry.Value <= 0)
+            if (!port.IdCountry.HasValue || port.IdCountry.Value <= 0)
             {
                 throw new Exception("Error: The selected Country is not correct. ");
             }

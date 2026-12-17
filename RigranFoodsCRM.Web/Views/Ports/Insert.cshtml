@@ -1,0 +1,38 @@
+﻿@model Entities.Ports
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Insert Port";
+    var countriesDictionary = ViewBag.Countries as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+
+<h2 class="mb-3">Insert Port</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Insert" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div> 
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+                <div class="form-text text-muted">* Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdCountry" class="form-label">Country</label>
+                <select asp-for="IdCountry" class="form-select">
+                    <option value="">Select a country</option>
+                    @foreach (var country in countriesDictionary.OrderBy(c => c.Value))
+                    {
+                        <option value="@country.Key">@country.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdCountry" class="text-danger"></span>
+                <div class="form-text text-muted">* Required. </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Insert</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
