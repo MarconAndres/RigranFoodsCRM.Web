@@ -1,0 +1,63 @@
+﻿@model Entities.ProductSpecifications
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Create Product Specification";
+    var productMasterDictionary = ViewBag.ProductMasters as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+
+<h2 class="mb-3">Create Product Specification</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>  
+            <div class="mb-3">
+                <label asp-for="IdProductMaster" class="form-label">Product Type</label>
+                <select asp-for="IdProductMaster" class="form-select">
+                    <option value="">Select Product Type</option>
+                    @foreach (var productType in productMasterDictionary)
+                    {
+                        <option value="@productType.Key">@productType.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdProductMaster" class="text-danger"></span>
+                <div class="form-text">Please select the product type for which you want to create specifications.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Size" class="form-label">Size</label>
+                <input asp-for="Size" class="form-control"/>
+                <span asp-validation-for="Size" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Moisture" class="form-label">Moisture</label>
+                <input asp-for="Moisture" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SplitAndBroken" class="form-label">Split and Broken</label>
+                <input asp-for="SplitAndBroken" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Foreignmatter" class="form-label">Foreign Matter</label>
+                <input asp-for="Foreignmatter" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TotalDamage" class="form-label">Total Damage</label>
+                <input asp-for="TotalDamage" class="form-control"/>
+                <span asp-validation-for="TotalDamage" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Purity" class="form-label">Purity</label>
+                <input asp-for="Purity" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label asp-for="AddSpecs" class="form-label">Additional Specs</label>
+                <textarea asp-for="AddSpecs" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Entities.ProductSpecifications>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+   
+@{
+    ViewData["Title"] = "Product Specifications";
+}
+@{
+    var productMasterDictionary = ViewBag.ProductMasters as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Product Specifications</h2>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product Type</th>
+                        <th>Size</th>
+                        <th>Moisture</th>
+                        <th>Split and Broken</th>
+                        <th>Foreign Matter</th>
+                        <th>Total Damage</th>
+                        <th>Purity</th>
+                        <th>Additional Specs</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted"> No Product Specifications found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var productSpecification in Model)
+                        {
+                            <tr>
+                                <td>@(productSpecification.IdProductMaster.HasValue && productMasterDictionary.TryGetValue(productSpecification.IdProductMaster.Value, out var productTypeName) ? productTypeName : "Unknown")</td>
+                                <td>@productSpecification.Size</td> 
+                                <td>@productSpecification.Moisture</td>
+                                <td>@productSpecification.SplitAndBroken</td>
+                                <td>@productSpecification.Foreignmatter</td>
+                                <td>@productSpecification.TotalDamage</td>
+                                <td>@productSpecification.Purity</td>
+                                <td>@productSpecification.AddSpecs</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@productSpecification.ID" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                    <form asp-action="Delete" asp-route-id="@productSpecification.ID" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this product specification?');">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
