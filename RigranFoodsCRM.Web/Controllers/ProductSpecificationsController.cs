@@ -55,9 +55,7 @@ namespace RigranFoodsCRM.Web.Controllers
                 LoadProductMasters();
                 return View(productSpecification);
             }
-
-            LoadProductMasters();
-            return View(productSpecification);
+                        
         }
         [HttpGet]
         public IActionResult Edit(int id)
