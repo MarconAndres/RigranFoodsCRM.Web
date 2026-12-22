@@ -33,7 +33,23 @@ namespace Business
             }
             _repo.Insert(businessSector);
         }
-    }
+        public void Update(BusinessSector businessSector)
+        {
+            if (string.IsNullOrWhiteSpace(businessSector.Description))
+            {
+                throw new Exception("Error: the Description of the Business Sector can not be empty.");
+            }
+            if (businessSector.Description.Length > 50)
+            {
+                throw new Exception("Error: The Description can not posses more than 50 characters.");
+            }
+            _repo.Update(businessSector);
+        }
 
+        public BusinessSector GetById(int id)
+        {
+            return _repo.GetById(id);
+        }
+    }
 
 }

@@ -71,11 +71,22 @@ namespace Business
         }
         public ProductSpecifications GetById(int id)
         {
-            if (id <= 0)
+            try
             {
-                throw new Exception("Error: The ID provided is not valid.");
+                if (id <= 0)
+                {
+                    throw new Exception("Error: The ID provided is not valid.");
+                }
+                return _productSpecificationsRepo.GetById(id);
+
             }
-            return _productSpecificationsRepo.GetById(id);
+            catch (Exception ex)
+            {
+
+                throw new Exception("Error while trying to retrieve ProductSpecification by ID. " + ex.Message);
+            }
         }
+
+       
     }
 }

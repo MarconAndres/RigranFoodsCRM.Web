@@ -30,7 +30,7 @@ namespace Business
         {
             if (productMaster.ID <= 0)
             {
-                throw new Exception("Error: The Product Master you are trying to modify does not have a valid ID.");
+                throw new Exception ("Error: The Product Master you are trying to modify does not have a valid ID.");
             }
             ValidateProductMaster(productMaster);
             _productMasterRepo.Update(productMaster);

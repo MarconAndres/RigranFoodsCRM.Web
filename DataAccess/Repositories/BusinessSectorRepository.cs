@@ -49,5 +49,38 @@ namespace DataAccess.Repositories
                 }
             }
         }
-        
-}}
+        public void Update(BusinessSector businessSector)
+        {
+            string query = "UPDATE BusinessSector SET Description = @Description WHERE ID = @ID";
+            using (SqlConnection conn = _connection.GetConnection())
+            {
+                try
+                {
+                    conn.Execute(query, businessSector);
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error trying to Update Sector in BusinessSector: " + ex.Message);
+                }
+            }
+        }
+        public BusinessSector GetById(int id)
+        {
+            string query = "SELECT ID, Description FROM BusinessSector WHERE ID = @ID";
+            using (SqlConnection conn = _connection.GetConnection())
+            {
+                try
+                {
+                    var result = conn.QuerySingleOrDefault<BusinessSector>(query, new { ID = id });
+                    
+                    return result;
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error while trying to read BusinessSector by ID with Dapper: " + ex.Message);
+                }
+            }
+        }
+
+    }
+}
