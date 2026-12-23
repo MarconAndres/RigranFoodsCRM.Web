@@ -1,0 +1,56 @@
+﻿@model Entities.CustomerContact
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Create Customer Contact";
+    var customersDictionary = ViewBag.Customers as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Create Customer Contact</h2>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="IdCustomer" class="form-label">Customer</label>
+                <select asp-for="IdCustomer" class="form-select" asp-items="@(new SelectList(customersDictionary, "Key", "Value"))">
+                    <option value="">Select a customer</option>
+                </select>
+                <span asp-validation-for="IdCustomer" class="text-danger"></span>
+                <div class="form-text">Required, please select a customer.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label">First Name</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label">Last Name</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="RolePosition" class="form-label">Role/Position</label>
+                <input asp-for="RolePosition" class="form-control" />
+                <span asp-validation-for="RolePosition" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                <input asp-for="PhoneNumber" type="tel" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

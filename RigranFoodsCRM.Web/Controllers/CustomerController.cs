@@ -42,17 +42,23 @@ namespace RigranFoodsCRM.Web.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(Entities.Customer customer)
         {
+           if (!ModelState.IsValid)
+           {
+                LoadBusinessSectors();
+                LoadCountries();
+                return View(customer);
+           }
             try
             {
-                _service.Insert(customer);
-                return RedirectToAction("Index");
+                    _service.Insert(customer);
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
                 LoadBusinessSectors();
                 LoadCountries();
-                return View("Create", customer);
+                return View(customer);
             }
         }
         [HttpGet]
