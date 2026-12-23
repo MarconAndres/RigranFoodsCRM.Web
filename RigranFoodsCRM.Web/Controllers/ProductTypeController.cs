@@ -21,6 +21,7 @@ namespace RigranFoodsCRM.Web.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(ProductType productType)
         {
             try
