@@ -20,6 +20,11 @@ namespace Business
             return _customerProductProfileRepo.GetAll();
         }
 
+        public CustomerProductProfile GetByKey(int idCustomer, int idProductMaster)
+        {
+            return _customerProductProfileRepo.GetByKey(idCustomer, idProductMaster);
+        }
+
         public void Insert(CustomerProductProfile customerProductProfile)
         {
             ValidateCustomerProductProfile(customerProductProfile);
