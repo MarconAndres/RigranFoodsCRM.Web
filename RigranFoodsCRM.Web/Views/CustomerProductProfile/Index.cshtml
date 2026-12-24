@@ -1,0 +1,73 @@
+﻿@model IEnumerable<Entities.CustomerProductProfile>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Customer Product Profile";
+    var customers = ViewBag.Customers as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var products = ViewBag.Products as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var preferredPackagings = ViewBag.PreferredPackagings as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var purchaseFrequencies = ViewBag.PurchaseFrequencies as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var priceSensitivities = ViewBag.PriceSensitivities as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var qualityStandarts = ViewBag.QualityStandards as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Customer Product Profile</h2>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Annual Volume</th>
+                        <th>Preferred Packaging</th>
+                        <th>Purchase Frequency</th>
+                        <th>Price Sensitivity</th>
+                        <th>Alternative Origin</th>
+                        <th>Quality Standard</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    
+                    </tr>
+                </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.IdCustomer.HasValue && customers.ContainsKey(item.IdCustomer.Value) ? customers[item.IdCustomer.Value] : "N/A")</td>
+                        <td>@(item.IdProductMaster.HasValue && products.ContainsKey(item.IdProductMaster.Value) ? products[item.IdProductMaster.Value] : "N/A")</td>
+                        <td>@item.AnnualVolume</td>
+                        <td>@(item.IdPreferredPackaging.HasValue && preferredPackagings.ContainsKey(item.IdPreferredPackaging.Value) ? preferredPackagings[item.IdPreferredPackaging.Value] : "N/A")</td>
+                        <td>@(item.IdPurchaseFrequency.HasValue && purchaseFrequencies.ContainsKey(item.IdPurchaseFrequency.Value) ? purchaseFrequencies[item.IdPurchaseFrequency.Value] : "N/A")</td>
+                        <td>@(item.IdPriceSensitivity.HasValue && priceSensitivities.ContainsKey(item.IdPriceSensitivity.Value) ? priceSensitivities[item.IdPriceSensitivity.Value] : "N/A")</td>
+                        <td>@item.AlternativeOrigin</td>
+                        <td>@(item.IdQualityStandart.HasValue && qualityStandarts.ContainsKey(item.IdQualityStandart.Value) ? qualityStandarts[item.IdQualityStandart.Value] : "N/A")</td>
+                        <td>@item.Notes</td>
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-IdCustomer="@item.IdCustomer"
+                                   asp-route-IdProductMaster="@item.IdProductMaster"
+                                   class="btn btn-sm btn-outline-secondary">Edit</a>
+                                <form asp-action="Delete"
+                                      asp-route-IdCustomer="@item.IdCustomer"
+                                      asp-route-IdProductMaster="@item.IdProductMaster"
+                                      method="post"
+                                      class="d-inline">
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                    </tr>
+                }
+            </tbody>
+            </table>
+        </div>
+    </div>
+</div>

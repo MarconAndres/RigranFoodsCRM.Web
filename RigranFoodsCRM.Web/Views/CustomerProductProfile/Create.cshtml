@@ -1,0 +1,101 @@
+﻿@model Entities.CustomerProductProfile
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Create Customer Product Profile"; 
+    var customers = ViewBag.Customers as Dictionary<int, string> ?? new Dictionary<int, string>(); 
+    var products = ViewBag.Products as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var preferredPackagings = ViewBag.PreferredPackagings as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var purchaseFrequencies = ViewBag.PurchaseFrequencies as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var priceSensitivities = ViewBag.PriceSensitivities as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var qualityStandarts = ViewBag.QualityStandarts as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<h2>Create Customer Product Profile</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>            
+            <label asp-for="IdCustomer" class="form-label">Customer</label>
+            <select asp-for="IdCustomer" class="form-select">
+                <option value="">Select Customer</option>
+                @foreach (var item in customers)
+                {
+                    <option value="@item.Key">@item.Value</option>
+                }
+            </select>
+            <span asp-validation-for="IdCustomer" class="text-danger"></span>
+            <div class="form-text">Required. Please select a customer.</div>
+            
+            <label asp-for="IdProductMaster" class="form-label">Product</label>
+            <select asp-for="IdProductMaster" class="form-select">
+                <option value="">Select Product</option>
+                @foreach (var items in products)
+                {
+                    <option value="@items.Key">@items.Value</option>
+                }
+            </select>
+            <span asp-validation-for="IdProductMaster" class="text-danger"></span>
+            <div class="form-text">Required. Please select a Product.</div>
+
+            <div class="form-group">
+                <label asp-for="IdPreferredPackaging" class="control-label">Preferred Packaging</label>
+                <select asp-for="IdPreferredPackaging" class="form-select">
+                    <option value="">Select Preferred Packaging</option>
+                    @foreach (var item in preferredPackagings)
+                    {
+                         <option value="@item.Key">@item.Value</option>       
+                    }
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="IdPurchaseFrequency" class="control-label">Purchase Frequency</label>
+                <select asp-for="IdPurchaseFrequency" class="form-select">
+                    <option value="">Select Purchase Frequency</option>
+                    @foreach (var item in purchaseFrequencies)
+                    {
+                        <option value="@item.Key">@item.Value</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdPriceSensitivity" class="control-label">Price Sensitivity</label>
+                <select asp-for="IdPriceSensitivity" class="form-select">
+                    <option value="">Select Price Sensitivity</option>
+                    @foreach (var item in priceSensitivities)
+                    {
+                        <option value="@item.Key">@item.Value</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AlternativeOrigin" class="control-label">Alternative Origen</label>
+                <input asp-for="AlternativeOrigin" class="form-control" />
+                <span asp-validation-for="AlternativeOrigin" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdQualityStandart" class="control-label">Quality Standard</label>
+                <select asp-for="IdQualityStandart" class="form-select">
+                    <option value="">Select Quality Standard</option>
+                    @foreach (var item in qualityStandarts)
+                    {
+                        <option value="@item.Key">@item.Value</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label">Notes</label>
+                <textarea asp-for="Notes" class="form-control"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>    
