@@ -1,0 +1,178 @@
+﻿@model Entities.Sales
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Edit";
+    var customerDictionary = ViewBag.Customers as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var productDictionary = ViewBag.Products as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var productSpecificationDictionary = ViewBag.ProductSpecifications as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var salesStatusDictionary = ViewBag.Statuses as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var currencyDictionary = ViewBag.Currencies as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var incotermsDictionary = ViewBag.IncoTerms as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var methodOfPaymentDictionary = ViewBag.MethodOfPayment as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var portsDictionary = ViewBag.Ports as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<h2 class="mb-3">Edit Sale</h2>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" method="post" novalidate>
+            <input type="hidden" asp-for="ID" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="IdCustomer" class="form-label">Customer</label>
+                <select asp-for="IdCustomer" class="form-select">
+                    <option value="">Select Customer</option>
+                    @foreach (var customer in customerDictionary)
+                    {
+                        <option value="@customer.Key">@customer.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdCustomer" class="text-danger"></span>
+                <div class="form-text">Please select a customer.</div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdProduct" class="form-label">Product</label>
+                <select asp-for="IdProduct" class="form-select">
+                    <option value="">Select Product</option>
+                    @foreach (var product in productDictionary)
+                    {
+                        <option value="@product.Key">@product.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdProduct" class="text-danger"></span>
+                <div class="form-text">Please select a product.</div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdProductSpecifications" class="form-label">Product Specification</label>
+                <select asp-for="IdProductSpecifications" class="form-select">
+                    <option value="">Select Product Specification</option>
+                    @foreach (var specification in productSpecificationDictionary)
+                    {
+                        <option value="@specification.Key">@specification.Value</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdStatus" class="form-label">Status</label>
+                <select asp-for="IdStatus" class="form-select">
+                    <option value="">Select Status</option>
+                    @foreach (var status in salesStatusDictionary)
+                    {
+                        <option value="@status.Key">@status.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdStatus" class="text-danger"></span>
+                <div class="form-text">Please select a status.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ContractDate" class="form-label">Contract Date</label>
+                <input asp-for="ContractDate" type="date" class="form-control" />
+                <span asp-validation-for="ContractDate" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Shipper" class="form-label">Shipper</label>
+                <input asp-for="Shipper" class="form-control" />
+                <span asp-validation-for="Shipper" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Seller" class="form-label">Seller</label>
+                <input asp-for="Seller" class="form-control" />
+                <span asp-validation-for="Seller" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CropYear" class="form-label">Crop Year</label>
+                <input asp-for="CropYear" class="form-control" />
+                <span asp-validation-for="CropYear" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label">Quantity (tons)</label>
+                <input asp-for="Quantity"
+                       type="Number"
+                       step="0.001"
+                       min="0.001"
+                       max="9999999.999"
+                       class="form-control"
+                       placeholder="e.g. 25.000" />
+                <div class="form-text">Up to 3 decimal places (metric tons, e.g. 23.500).</div>
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PricePerTon" class="form-label">Price per Ton</label>
+                <input asp-for="PricePerTon"
+                       type="Number"
+                       step="0.01"
+                       min="0.01"
+                       max="9999999.99"
+                       class="form-control"
+                       placeholder="e.g. 1140.00" />
+                <div class="form-text">Up to 2 decimal places (e.g. 917.00).</div>
+                <span asp-validation-for="PricePerTon" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdCurrency" class="form-label">Currency</label>
+                <select asp-for="IdCurrency" class="form-select">
+                    <option value="">Select Currency</option>
+                    @foreach (var currency in currencyDictionary)
+                    {
+                        <option value="@currency.Key">@currency.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdCurrency" class="text-danger"></span>
+                <div class="form-text">Please select a currency.</div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdIncoTerm" class="form-label">Incoterm</label>
+                <select asp-for="IdIncoTerm" class="form-select">
+                    <option value="">Select incoterm</option>
+                    @foreach (var incoterm in incotermsDictionary)
+                    {
+                        <option value="@incoterm.Key">@incoterm.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdIncoTerm" class="text-danger"></span>
+                <div class="form-text">Please select a Incoterm.</div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdMethodOfPayment" class="form-label">Method of Payment</label>
+                <select asp-for="IdMethodOfPayment" class="form-select">
+                    <option value="">Select Method of Payment</option>
+                    @foreach (var methodOfPayment in methodOfPaymentDictionary)
+                    {
+                        <option value="@methodOfPayment.Key">@methodOfPayment.Value</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdPortOfLoading" class="form-label">Port of Loading</label>
+                <select asp-for="IdPortOfLoading" class="form-select">
+                    <option value="">Select Port of Loading</option>
+                    @foreach (var portofloading in portsDictionary)
+                    {
+                        <option value="@portofloading.Key">@portofloading.Value</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IdPortOfDestination" class="form-label">Port of Destination</label>
+                <select asp-for="IdPortOfDestination" class="form-select">
+                    <option value="">Select Port of Destination</option>
+                    @foreach (var portofdestination in portsDictionary)
+                    {
+                        <option value="@portofdestination.Key">@portofdestination.Value</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="BrokerComissionPc" class="form-label">Broker Comission</label>
+                <input asp-for="BrokerComissionPc" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
