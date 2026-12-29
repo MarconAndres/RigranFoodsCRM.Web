@@ -94,24 +94,9 @@ namespace Business
             {
                 throw new Exception("Error: The selected Container Type is not correct or it does not exist. ");
             }
-            if (shipments.ATD.HasValue && shipments.ATD.Value < shipments.ETD)
+            if (shipments.ETD.HasValue && shipments.ETA.HasValue && shipments.ETA.Value <= shipments.ETD.Value)
             {
-                throw new Exception("Error: The Actual Time of Departure (ATD) cannot be earlier than the Estimated Time of Departure (ETD).");
-            }
-            if (shipments.ETA.HasValue && shipments.ETA.Value < shipments.ETD)
-            {
-                throw new Exception("Error: The Estimated Time of Arrival (ETA) cannot be earlier than the Estimated Time of Departure (ETD).");
-            }
-            if (shipments.ATA.HasValue)
-            {
-                if (shipments.ATA.Value < shipments.ETD)
-                {
-                    throw new Exception("Error: The Actual Time of Arrival (ATA) cannot be earlier than the Estimated Time of Departure (ETD).");
-                }
-                if (shipments.ATD.HasValue && shipments.ATA.Value < shipments.ATD.Value)
-                {
-                    throw new Exception("Error: The Actual Time of Arrival (ATA) cannot be earlier than the Actual Time of Departure (ATD).");
-                }
+                throw new Exception("Error: The Estimated Time of Arrival (ETA) must be later than the Estimated Time of Departure (ETD).");
             }
             if (shipments.FreeDays != null && shipments.FreeDays.Length >50)
             {
