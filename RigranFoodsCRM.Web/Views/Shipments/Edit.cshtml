@@ -1,0 +1,148 @@
+﻿@model Entities.Shipments
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Edit"; 
+    var shipmentStatusDictionary = ViewBag.ShipmentStatuses as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var containerTypeDictionary = ViewBag.ContainerTypes as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var portDictionary = ViewBag.Ports as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var salesDictionary = ViewBag.Sales as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<h2 class="mb-3">Edit Shipment</h2>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" method="post" novalidate>
+            <input type="hidden" asp-for="ID" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="IdSales" class="form-label">Sale ID</label>
+                <select asp-for="IdSales" class="form-select">
+                    <option value="">Select Sale ID</option>
+                    @foreach (var sale in salesDictionary)
+                    {
+                        <option value="@sale.Key">@sale.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdSales" class="text-danger"></span>
+                <div class="form-text">Please select the sale.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdShipmentStatus" class="form-label">Shipment Status</label>
+                <select asp-for="IdShipmentStatus" class="form-select">
+                    <option value="">Select Shipment Status</option>
+                    @foreach (var status in shipmentStatusDictionary)
+                    {
+                        <option value="@status.Key">@status.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdShipmentStatus" class="text-danger"></span>
+                <div class="form-text">Please select the shipment status.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookingNumber" class="form-label">Booking Number</label>
+                <input asp-for="BookingNumber" class="form-control" />
+                <span asp-validation-for="BookingNumber" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ContainerNumber" class="form-label">Container Number</label>
+                <input asp-for="ContainerNumber" class="form-control" />
+                <span asp-validation-for="ContainerNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdContainerType" class="form-label">Container Type</label>
+                <select asp-for="IdContainerType" class="form-select">
+                    <option value="">Select Container Type</option>
+                    @foreach (var containerType in containerTypeDictionary)
+                    {
+                        <option value="@containerType.Key">@containerType.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdContainerType" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ShippingLine" class="form-label">Shipping Line</label>
+                <input asp-for="ShippingLine" class="form-control" />
+                <span asp-validation-for="ShippingLine" class="text-danger"></span>
+                <div class="form-text">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdPortOfLoading" class="form-label">Port of Loading</label>
+                <select asp-for="IdPortOfLoading" class="form-select">
+                    <option value="">Select Port of Loading</option>
+                    @foreach (var port in portDictionary)
+                    {
+                        <option value="@port.Key">@port.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdPortOfLoading" class="text-danger"></span>
+                <div class="form-text">Please select the port of loading.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdPortOfDestination" class="form-label">Port of Destination</label>
+                <select asp-for="IdPortOfDestination" class="form-select">
+                    <option value="">Select Port of Destination</option>
+                    @foreach (var port in portDictionary)
+                    {
+                        <option value="@port.Key">@port.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="IdPortOfDestination" class="text-danger"></span>
+                <div class="form-text">Please select the port of destination.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ETD" class="form-label">ETD</label>
+                <input asp-for="ETD" asp-format="{0:dd/MM/yyyy}" class="form-control" type="text" placeholder="dd/MM/yyyy" />
+                <span asp-validation-for="ETD" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ATD" class="form-label">ATD</label>
+                <input asp-for="ATD" asp-format="{0:dd/MM/yyyy}" class="form-control" type="text" placeholder="dd/MM/yyyy" />
+                <span asp-validation-for="ATD" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ETA" class="form-label">ETA</label>
+                <input asp-for="ETA" asp-format="{0:dd/MM/yyyy}" class="form-control" type="text" placeholder="dd/MM/yyyy" />
+                <span asp-validation-for="ETA" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ATA" class="form-label">ATA</label>
+                <input asp-for="ATA" asp-format="{0:dd/MM/yyyy}" class="form-control" type="text" placeholder="dd/MM/yyyy" />
+                <span asp-validation-for="ATA" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FreeDays" class="form-label">Free Days</label>
+                <input asp-for="FreeDays" class="form-control" />
+                <span asp-validation-for="FreeDays" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="BLApproved" type="checkbox" class="form-check-input" />
+                <label asp-for="BLApproved" class="form-check-label">B/L Approved</label>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DHLNumber" class="form-label">DHL Number</label>
+                <input asp-for="DHLNumber" class="form-control" />
+                <span asp-validation-for="DHLNumber" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="HasClaim" type="checkbox" class="form-check-input" />
+                <label asp-for="HasClaim" class="form-check-label">Has Claim</label>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ClaimNotes" class="form-label">Claim Notes</label>
+                <textarea asp-for="ClaimNotes" class="form-control"></textarea>
+                <span asp-validation-for="ClaimNotes" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label">Notes</label>
+                <textarea asp-for="Notes" class="form-control"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

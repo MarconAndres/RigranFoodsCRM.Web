@@ -15,20 +15,22 @@
 }
 @section Scripts {
     <script>
-        const productSelect = document.getElementById('IdProduct');
-        const specSelect = document.getElementById('IdProductSpecifications');
+        const productSelect = document.querySelector<HTMLSelectElement>('#IdProduct');
+        const specSelect = document.querySelector<HTMLSelectElement>('#IdProductSpecifications');
 
-        productSelect.addEventListener('change', async () => {
-            specSelect.innerHTML = '<option value="">Select Product Specification</option>';
-            if (!productSelect.value) return;
+        if (productSelect && specSelect) {
+            productSelect.addEventListener('change', async () => {
+                specSelect.innerHTML = '<option value="">Select Product Specification</option>';
+                if (!productSelect.value) return;
 
-            const res = await fetch(`/Sales/GetSpecsByProduct?idProductMaster=${productSelect.value}`);
-            const specs = await res.json();
+                const res = await fetch(`/Sales/GetSpecsByProduct?idProductMaster=${encodeURIComponent(productSelect.value)}`);
+                const specs = await res.json() as Array<{ text: string; id: number | string }>;
 
-            specs.forEach(s => {
-                specSelect.add(new Option(s.text, s.id));
+                specs.forEach(s => {
+                    specSelect.add(new Option(s.text, String(s.id)));
+                });
             });
-        });
+        }
     </script>
 }
 <h2 class="mb-3">Create Sale</h2>

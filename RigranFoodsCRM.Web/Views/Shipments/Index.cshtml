@@ -1,0 +1,88 @@
+﻿@model IEnumerable<Entities.Shipments>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Shipments";
+    var shipmentStatusDictionary = ViewBag.ShipmentStatuses as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var containerTypeDictionary = ViewBag.ContainerTypes as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var portDictionary = ViewBag.Ports as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var salesDictionary = ViewBag.Sales as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Shipments</h2>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        
+                        <th>Sale ID</th>
+                        <th>Status</th>
+                        <th>Booking Number</th>
+                        <th>Container Number</th>
+                        <th>Container Type</th>
+                        <th>Shipping Line</th>
+                        <th>Port of Loading</th>
+                        <th>Port of Destination</th>
+                        <th>ETD</th>
+                        <th>ATD</th>
+                        <th>ETA</th>
+                        <th>ATA</th>
+                        <th>Free Days</th>
+                        <th>B/L Approved</th>
+                        <th>DHL Number</th>
+                        <th>Has Claim</th>
+                        <th>Claim Notes</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center text-muted"> No shipments found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var shipment in Model)
+                        {
+                            <tr>
+                                <td>@(shipment.IdSales.HasValue && salesDictionary.ContainsKey(shipment.IdSales.Value) ? salesDictionary[shipment.IdSales.Value] : "N/A")</td>
+                                <td>@(shipment.IdShipmentStatus.HasValue && shipmentStatusDictionary.ContainsKey(shipment.IdShipmentStatus.Value) ? shipmentStatusDictionary[shipment.IdShipmentStatus.Value] : "N/A")</td>
+                                <td>@shipment.BookingNumber</td>
+                                <td>@shipment.ContainerNumber</td>
+                                <td>@(shipment.IdContainerType.HasValue && containerTypeDictionary.ContainsKey(shipment.IdContainerType.Value) ? containerTypeDictionary[shipment.IdContainerType.Value] : "N/A")</td>
+                                <td>@shipment.ShippingLine</td>
+                                <td>@(shipment.IdPortOfLoading.HasValue && portDictionary.ContainsKey(shipment.IdPortOfLoading.Value) ? portDictionary[shipment.IdPortOfLoading.Value] : "N/A")</td>
+                                <td>@(shipment.IdPortOfDestination.HasValue && portDictionary.ContainsKey(shipment.IdPortOfDestination.Value) ? portDictionary[shipment.IdPortOfDestination.Value] : "N/A")</td>
+                                <td>@(shipment.ETD?.ToString("dd-MM-yyyy") ?? "N/A")</td>
+                                <td>@(shipment.ATD?.ToString("dd-MM-yyyy") ?? "N/A")</td>
+                                <td>@(shipment.ETA?.ToString("dd-MM-yyyy") ?? "N/A")</td>
+                                <td>@(shipment.ATA?.ToString("dd-MM-yyyy") ?? "N/A")</td>
+                                <td>@(string.IsNullOrEmpty(shipment.FreeDays) ? "N/A" : shipment.FreeDays)</td>
+                                <td>@(shipment.BLApproved ? "Yes" : "No")</td>
+                                <td>@(string.IsNullOrEmpty(shipment.DHLNumber) ? "N/A" : shipment.DHLNumber)</td>
+                                <td>@(shipment.HasClaim ? "Yes" : "No")</td>
+                                <td>@(string.IsNullOrEmpty(shipment.ClaimNotes) ? "N/A" : shipment.ClaimNotes)</td>
+                                <td>@(string.IsNullOrEmpty(shipment.Notes) ? "N/A" : shipment.Notes)</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@shipment.ID" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                    <form asp-action="Delete" asp-route-id="@shipment.ID" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this sale?');">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+</div>

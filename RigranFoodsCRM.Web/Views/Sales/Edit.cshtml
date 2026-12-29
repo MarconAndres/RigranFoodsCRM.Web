@@ -13,6 +13,28 @@
     var methodOfPaymentDictionary = ViewBag.MethodOfPayment as Dictionary<int, string> ?? new Dictionary<int, string>();
     var portsDictionary = ViewBag.Ports as Dictionary<int, string> ?? new Dictionary<int, string>();
 }
+@section Scripts {
+    <script>
+        (() => {
+            const productSelect = document.querySelector<HTMLSelectElement>('#IdProduct');
+            const specSelect = document.querySelector<HTMLSelectElement>('#IdProductSpecifications');
+
+            if (productSelect && specSelect) {
+                productSelect.addEventListener('change', async () => {
+                    specSelect.innerHTML = '<option value="">Select Product Specification</option>';
+                    if (!productSelect.value) return;
+
+                    const res = await fetch(`/Sales/GetSpecsByProduct?idProductMaster=${encodeURIComponent(productSelect.value)}`);
+                    const specs = await res.json() as Array<{ text: string; id: number | string }>;
+
+                    specs.forEach((s: { text: string; id: number | string }) => {
+                        specSelect.add(new Option(s.text, String(s.id)));
+                    });
+                });
+            }
+        })();
+    </script>
+}
 <h2 class="mb-3">Edit Sale</h2>
 <div class="card shadow-sm">
     <div class="card-body">
