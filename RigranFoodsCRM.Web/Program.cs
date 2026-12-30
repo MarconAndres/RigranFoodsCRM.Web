@@ -1,11 +1,15 @@
 using DataAccess;
 using Microsoft.AspNetCore.Localization;
 using System.Globalization;
+using Microsoft.EntityFrameworkCore;
+using RigranFoodsCRM.Web.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<RigranFoodsDBcontext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("RigranFoodsCRMConnection")));
 
 var app = builder.Build();
 Connection.ConnectionString = builder.Configuration.GetConnectionString("RigranFoodsCRMConnection");
